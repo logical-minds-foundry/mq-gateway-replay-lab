@@ -82,10 +82,14 @@ def _split_qualifier(rest: str) -> tuple[str | None, str]:
     """
     match = _QUAL_RE.match(rest)
     if match is not None:
-        return match.group(1), match.group(2)
+        qualifier: str = match.group(1)
+        value: str = match.group(2)
+        return qualifier, value
     match = _QUAL_DSS_RE.match(rest)
     if match is not None:
-        return match.group(1), match.group(2)
+        dss_qualifier: str = match.group(1)
+        dss_value: str = match.group(2)
+        return dss_qualifier, dss_value
     return None, rest
 
 
@@ -156,7 +160,7 @@ def parse_envelope(text: str) -> tuple[str, str]:
     if match is None:
         message = "no Block 2 application header / MT type in envelope"
         raise TokenizeError(message)
-    mt = match.group(1)
+    mt: str = match.group(1)
 
     start = text.find("{4:")
     if start == -1:

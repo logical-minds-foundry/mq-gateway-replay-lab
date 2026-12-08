@@ -8,18 +8,20 @@ state-distribution bar (the buried-signal antipattern the epic removes).
 
 from __future__ import annotations
 
+from typing import Any
+
 from gwlab.swift.board import build_settlement_board
 
 
-def _exprs(board: dict) -> list[str]:
+def _exprs(board: dict[str, Any]) -> list[str]:
     return [t["expr"] for panel in board["panels"] for t in panel.get("targets", [])]
 
 
-def _titles(board: dict) -> list[str]:
+def _titles(board: dict[str, Any]) -> list[str]:
     return [panel.get("title", "") for panel in board["panels"]]
 
 
-def _panel_exprs(panel: dict) -> list[str]:
+def _panel_exprs(panel: dict[str, Any]) -> list[str]:
     return [t["expr"] for t in panel.get("targets", [])]
 
 

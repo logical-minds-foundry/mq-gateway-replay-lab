@@ -2,18 +2,20 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from gwlab.swift.board import build_settlement_board
 
 
-def _exprs(board: dict) -> list[str]:
+def _exprs(board: dict[str, Any]) -> list[str]:
     return [t["expr"] for panel in board["panels"] for t in panel.get("targets", [])]
 
 
-def _titles(board: dict) -> list[str]:
+def _titles(board: dict[str, Any]) -> list[str]:
     return [panel.get("title", "") for panel in board["panels"]]
 
 
-def _panel_by_title(board: dict, title: str) -> dict:
+def _panel_by_title(board: dict[str, Any], title: str) -> dict[str, Any]:
     return next(p for p in board["panels"] if p.get("title") == title)
 
 

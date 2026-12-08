@@ -230,8 +230,8 @@ class PyMqiMessaging:
         exposes.
         """
         handle = self._open(queue, self._c.MQOO_INQUIRE)
-        current = handle.inquire(self._c.MQIA_CURRENT_Q_DEPTH)
-        maximum = handle.inquire(self._c.MQIA_MAX_Q_DEPTH)
+        current: int = handle.inquire(self._c.MQIA_CURRENT_Q_DEPTH)
+        maximum: int = handle.inquire(self._c.MQIA_MAX_Q_DEPTH)
         return (current, maximum)
 
     def commit(self) -> None:

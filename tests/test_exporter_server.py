@@ -50,7 +50,8 @@ class _RecordingHandler:
 
     @property
     def body(self) -> bytes:
-        return self._inst.wfile.getvalue()
+        body: bytes = self._inst.wfile.getvalue()
+        return body
 
     @property
     def inst(self) -> Any:
