@@ -148,7 +148,9 @@ def test_serve_connects_optionally_over_tls_and_serves_forever(
 def test_main_parses_defaults_and_dispatches_to_serve(monkeypatch: pytest.MonkeyPatch) -> None:
     seen: dict[str, Any] = {}
 
-    def _fake_serve(qmgr: str, conn: str, channel: str, counterparty: str, port: int, **kw: Any):
+    def _fake_serve(
+        qmgr: str, conn: str, channel: str, counterparty: str, port: int, **kw: Any
+    ) -> None:
         seen.update(
             qmgr=qmgr, conn=conn, channel=channel, counterparty=counterparty, port=port, **kw
         )
