@@ -8,18 +8,20 @@ trend — the register that reads the Task-9 ``swift_segment_fail_deviation`` an
 
 from __future__ import annotations
 
+from typing import Any
+
 from gwlab.swift.board import build_settlement_board
 
 
-def _panel_exprs(panel: dict) -> list[str]:
+def _panel_exprs(panel: dict[str, Any]) -> list[str]:
     return [t["expr"] for t in panel.get("targets", [])]
 
 
-def _panel_by_title_contains(board: dict, needle: str) -> dict:
+def _panel_by_title_contains(board: dict[str, Any], needle: str) -> dict[str, Any]:
     return next(p for p in board["panels"] if needle in p.get("title", ""))
 
 
-def _steps(panel: dict) -> list[dict]:
+def _steps(panel: dict[str, Any]) -> list[dict[str, Any]]:
     return panel["fieldConfig"]["defaults"]["thresholds"]["steps"]
 
 

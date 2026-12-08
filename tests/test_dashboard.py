@@ -1,7 +1,7 @@
 """Tests for the code-templated, QM-agnostic, mockup-faithful dashboard generator."""
 
 import json
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from gwlab import cli
 from gwlab.config import QueueSet
@@ -11,11 +11,11 @@ if TYPE_CHECKING:
     import pytest
 
 
-def _exprs(dashboard: dict) -> list[str]:
+def _exprs(dashboard: dict[str, Any]) -> list[str]:
     return [t["expr"] for p in dashboard["panels"] for t in p.get("targets", [])]
 
 
-def _panel(dashboard: dict, ptype: str) -> list[dict]:
+def _panel(dashboard: dict[str, Any], ptype: str) -> list[dict[str, Any]]:
     return [p for p in dashboard["panels"] if p["type"] == ptype]
 
 

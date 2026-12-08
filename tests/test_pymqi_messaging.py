@@ -166,7 +166,8 @@ class _FakePyMqi:
                 md.CorrelId = outcome.get("correl_id", b"")
                 md.PutDate = outcome.get("put_date", b"")
                 md.PutTime = outcome.get("put_time", b"")
-                return outcome["body"]
+                body: bytes = outcome["body"]
+                return body
 
             def put(self, body: bytes, md: _FakeMD, pmo: _FakePMO) -> None:
                 if pmo.Options & _CMQC.MQPMO_NEW_MSG_ID:
