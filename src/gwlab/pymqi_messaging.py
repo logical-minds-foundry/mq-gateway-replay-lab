@@ -73,7 +73,8 @@ class PyMqiMessaging:
         certificate label to present. Plaintext stays the default so the offline
         path is unaffected.
         """
-        import pymqi  # type: ignore
+        # pymqi is an optional native dependency with no stubs, absent from the type-check env.
+        import pymqi  # ty: ignore[import-not-found]
 
         self._pymqi: Any = pymqi
         self._c: Any = pymqi.CMQC
