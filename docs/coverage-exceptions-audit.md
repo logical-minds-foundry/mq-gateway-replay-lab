@@ -56,6 +56,7 @@ of** the unit coverage, not replaced by it.
 
 - `if __name__ == .__main__.` — entry-point guard.
 - `if TYPE_CHECKING:` — type-only imports (no runtime).
+- `pragma: no cover` — the exclude entry only; no `src/` line uses it (see §3).
 - `: \.\.\.$` — `Protocol` method stubs.
 
 These exclude **non-executable / non-logic** lines, not behavior. Standard practice;
@@ -72,11 +73,14 @@ Recorded for completeness (the user asked for the full scope of what we exempt).
 These are code-quality suppressions, each narrow and justified, and do **not** reduce
 test or coverage rigor:
 
-- `# noqa` — 6 files, by rule: `S310` (×6, `urllib` open of *internal* Grafana/Prometheus
-  URLs), `S311` (×3, non-crypto `random` in the simulation generator), `N802` (×3,
-  `do_GET` — the `http.server` dispatch name), `G002` (×3, logging), `A002` (×3, a
-  parameter named like a builtin).
-- `# type: ignore` — **1**: `pymqi_messaging.py` `import pymqi` (pymqi ships no type stubs).
+- `# noqa` — 8 files, 22 lines, by rule: `S310` (×6, `urllib` open of *internal* Grafana/Prometheus
+  URLs), `S311` (×9, non-crypto `random` in the simulation generator and scenarios), `N802` (×3,
+  `do_GET` — the `http.server` dispatch name), `A002` (×3, a parameter named like a builtin,
+  together with `ARG002` ×3 on the same `log_message` lines), `DTZ001` (×1, a deterministic
+  stamp in `swift/catalog.py`, not a clock read).
+- `# ty: ignore[import-not-found]` — **1**: `pymqi_messaging.py` `import pymqi` (pymqi ships no
+  type stubs). The ty gate ignores `# type: ignore` comments, so there are none left in `src/`
+  (**0**).
 
 ## 5. Summary
 
